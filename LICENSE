@@ -1,0 +1,23 @@
+Attractor Plate · Fractal Atlas
+Copyright (c) 2026 Fractal Atlas (@fractal_atlas_3d)
+
+IMAGES
+Images produced with this app are released under the Creative Commons
+Attribution-NonCommercial 4.0 International licence (CC BY-NC 4.0).
+https://creativecommons.org/licenses/by-nc/4.0/
+Credit the plate number, seed and coefficient range together with the
+artist name. Commercial use needs a separate licence: message
+@fractal_atlas_3d on Instagram.
+
+CODE
+The source code of this app (index.html, sw.js, manifest.json) is
+All Rights Reserved. You may view it and run the app. You may not copy,
+modify, redistribute or sell the code without written permission.
+
+The method (random search over quadratic maps, a Lyapunov filter, an
+occupancy filter, and density rendering) is ordinary mathematics and is
+not claimed. Reimplement it freely.
+
+FONTS
+Zilla Slab and IBM Plex are distributed under the SIL Open Font License 1.1.
+See fonts/OFL-ZillaSlab.txt and fonts/OFL-IBMPlex.txt.
