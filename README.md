@@ -17,7 +17,7 @@ Works on phone and desktop, installs as an app, and runs offline.
 ## Put it on GitHub Pages
 
 1. Create a new **public** repository, for example `attractor-plate`.
-2. Upload **everything in this folder** (keep the `fonts/` and `icons/` folders as they are): *Add file → Upload files*, drag it all in, commit.
+2. Open this folder, select everything inside it (Ctrl+A), and drag it onto *Add file → Upload files*, then commit. Dragging is the only way to bring the `fonts/` and `icons/` folders along, because the "choose your files" button only picks single files. Drag the contents, not the folder itself, so `index.html` ends up at the top of the repo.
 3. *Settings → Pages → Build and deployment*: Source **Deploy from a branch**, Branch **main**, folder **/ (root)**, Save.
 4. After a minute the app is live at `https://YOUR-USERNAME.github.io/attractor-plate/`.
 5. Open that address on your phone and choose **Install** (Chrome) or **Share → Add to Home Screen** (Safari).

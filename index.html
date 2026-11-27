@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Attractor Plate · Fractal Atlas</title>
-<meta name="description" content="Hunt for strange attractors in your browser. Thirty random numbers, one 3D shape. Every find has a seed, so anyone can re-make it.">
+<meta name="description" content="Hunt for strange attractors in your browser. Thirty random numbers make one 3D shape, and every find has a seed so anyone can re-make it.">
 <meta name="theme-color" content="#D7DBD8" id="themecolor">
 <meta property="og:title" content="Attractor Plate · Fractal Atlas">
 <meta property="og:description" content="Hunt for strange attractors in your browser. Every find has a seed, so anyone can re-make it.">
@@ -409,7 +409,7 @@ dialog::backdrop{background:rgba(8,8,11,.7)}
   .tools .views button{flex:1;min-height:40px}
   .chip{min-height:40px}
   .chip.icon{width:40px}
-  .layout{grid-template-columns:1fr;gap:14px}
+  .layout{grid-template-columns:minmax(0,1fr);gap:14px}
   .left{display:contents}
   .caption{order:3}
   .mount{padding:8px 8px 8px;margin:0 -4px}
@@ -494,7 +494,7 @@ dialog::backdrop{background:rgba(8,8,11,.7)}
     </div>
     <div class="plate-note">
       <span id="hint">Drag to rotate · pinch to zoom</span>
-      <span id="ptcount">—</span>
+      <span id="ptcount">…</span>
     </div>
     <div class="gallery">
       <div class="gal-head">
@@ -520,8 +520,8 @@ dialog::backdrop{background:rgba(8,8,11,.7)}
     </table>
   </div>
   <p class="foot">Each row is one coordinate of the next point, written as a quadratic in the current point.
-  Thirty random numbers define the whole picture. Almost all of them settle to a dot or a loop — the search
-  keeps drawing until two neighbouring points fly apart instead, which is what λ above measures.
+  Thirty random numbers define the whole picture. Most sets settle to a dot or a loop, so the search
+  keeps drawing until two neighbouring points fly apart instead. That is what λ measures.
   <a href="#learn" id="tolearn">How this works →</a></p>
 </div>
   </div>
@@ -529,11 +529,11 @@ dialog::backdrop{background:rgba(8,8,11,.7)}
   <div class="panel">
 
     <div class="readout">
-      <div class="lyap"><b id="lyap">—</b><span>Lyapunov <i class="lc">λ</i></span><span class="word" id="lyapword"></span></div>
+      <div class="lyap"><b id="lyap">…</b><span>Lyapunov <i class="lc">λ</i></span><span class="word" id="lyapword"></span></div>
       <div class="meta">
-        <div><span>Search</span><em id="tries">—</em></div>
-        <div><span>Seed</span><em><button id="seedout" title="Copy seed and range">—</button></em></div>
-        <div><span>Range</span><em id="rangeout">—</em></div>
+        <div><span>Search</span><em id="tries">…</em></div>
+        <div><span>Seed</span><em><button id="seedout" title="Copy seed and range">…</button></em></div>
+        <div><span>Range</span><em id="rangeout">…</em></div>
       </div>
     </div>
 
@@ -633,12 +633,11 @@ dialog::backdrop{background:rgba(8,8,11,.7)}
 <section>
   <h3>Start here</h3>
   <h2>What is an attractor?</h2>
-  <p>Take a point, apply a rule to it, and you get a new point. Apply the same rule to that one, and
-  again, and again. The <span class="key">attractor</span> is simply the place those points end up
-  after you have done this a few thousand times.</p>
-  <p>Where they end up does not depend much on where you started. That is what "attracts" means here:
-  a whole region of starting points gets pulled toward the same destination. Most rules have one of
-  these three destinations.</p>
+  <p>Take a point, apply a rule to it, and you get a new point. Apply the same rule to that one, then
+  again, and again. The <span class="key">attractor</span> is where those points end up after a few
+  thousand rounds.</p>
+  <p>Where they end up hardly depends on where you started. That is what "attracts" means here: a whole
+  region of starting points gets pulled to the same place. Most rules end in one of these three.</p>
 
   <div class="figs">
     <figure>
@@ -647,11 +646,11 @@ dialog::backdrop{background:rgba(8,8,11,.7)}
     </figure>
     <figure>
       <canvas id="figCycle"></canvas>
-      <figcaption><b>A loop</b>One start from inside, one from outside. Both settle onto the same ring and go round forever, repeating.</figcaption>
+      <figcaption><b>A loop</b>One start from inside, one from outside. Both settle onto the same ring and go round it forever.</figcaption>
     </figure>
     <figure>
       <canvas id="figStrange"></canvas>
-      <figcaption><b>Something stranger</b>Trapped in a small region, yet never repeating and never settling. This is a strange attractor.</figcaption>
+      <figcaption><b>Something stranger</b>Trapped in a small region, but it never repeats and never settles. This is a strange attractor.</figcaption>
     </figure>
   </div>
 </section>
@@ -659,30 +658,31 @@ dialog::backdrop{background:rgba(8,8,11,.7)}
 <section>
   <h3>The interesting case</h3>
   <h2>What makes an attractor "strange"?</h2>
-  <p>The third picture is doing something the first two cannot. The points stay inside a limited
-  region — they never fly off to infinity — but they also never repeat and never come to rest. The
-  orbit keeps threading through the same neighbourhood on a slightly different path each time,
-  forever. Over millions of steps those paths pile up into visible structure.</p>
+  <p>The third picture does something the first two can't. The points stay inside a limited region
+  (they never fly off to infinity), but they never repeat and never come to rest either. The orbit
+  keeps threading through the same neighbourhood on a slightly different path each time. Over
+  millions of steps those paths pile up into structure you can see.</p>
   <p>The test for this is <span class="key">sensitivity to starting conditions</span>. Take two
-  starting points so close together you could not draw them apart, and run both. On a point or a loop
-  attractor they stay together. On a strange attractor they separate — slowly at first, then very
-  fast, until the two orbits have nothing to do with each other.</p>
+  starting points so close together you couldn't draw them apart, and run both. On a point or a loop
+  they stay together. On a strange attractor they drift apart, slowly at first and then very fast,
+  until the two orbits have nothing to do with each other.</p>
 
   <figure class="fig-wide">
     <canvas id="figTwins"></canvas>
-    <figcaption><b>The gap between two orbits, step by step</b>Two starts one part in a hundred thousand apart. The gap multiplies by the same factor every step, which is a straight line on this scale, until it is as wide as the attractor itself and cannot grow further. Nothing was added to make this happen — it is the same rule applied to both.</figcaption>
+    <figcaption><b>The gap between two orbits, step by step</b>Two starts one part in a hundred thousand apart. The gap gets multiplied by roughly the same factor every step, which is a straight line on this log scale. Once it is as wide as the attractor, it has nowhere left to grow. Nothing was added to make this happen. Both orbits use the same rule.</figcaption>
   </figure>
 
   <p>The slope of that straight stretch is the <span class="term">Lyapunov exponent</span>, written λ.
-  Positive slope means the gap grows and the system is chaotic. Zero or negative means it does not.
-  That is the λ shown on the Explore page, and testing for it is the main job the program does.</p>
+  A positive slope means the gap grows and the system is chaotic. Zero or negative means it doesn't.
+  It is the λ shown on the Explore page, and measuring it is the main job the program does.</p>
 </section>
 
 <section>
   <h3>The rule</h3>
   <h2>Where the 3D shape comes from</h2>
-  <p>The rule used here takes a point <code>(x, y, z)</code> and produces the next point. Each new
-  coordinate is a quadratic — every term you can build from x, y and z without going past squares:</p>
+  <p>The rule used here takes a point <code>(x, y, z)</code> and gives back the next point. Each new
+  coordinate is a quadratic, meaning it uses every term you can build from x, y and z without going
+  past squares:</p>
 
   <div class="eq">
 x′ = <b>a₀</b> + <b>a₁</b>x + <b>a₂</b>y + <b>a₃</b>z + <b>a₄</b>x² + <b>a₅</b>y² + <b>a₆</b>z² + <b>a₇</b>xy + <b>a₈</b>xz + <b>a₉</b>yz<br>
@@ -691,48 +691,48 @@ z′ = <b>c₀</b> + <b>c₁</b>x + <b>c₂</b>y + <b>c₃</b>z + <b>c₄</b>x²
   </div>
 
   <p>Ten coefficients per line, three lines: <span class="key">thirty numbers</span>. Those thirty
-  numbers are the entire picture. They are listed under the plate on the Explore page — change one of them
-  slightly and you get a different shape.</p>
+  numbers are the whole picture. You can see them under the plate on the Explore page. Change one of
+  them slightly and you get a different shape.</p>
   <p>Nobody designs them. The program picks all thirty at random and checks whether the result is
-  interesting. Almost always it is not, so it throws them away and picks thirty more. The "search"
-  count beside the plate tells you how many sets it discarded before finding the one on screen.</p>
+  worth keeping. Usually it isn't, so it throws them away and picks thirty more. The "search" count
+  beside the plate tells you how many sets it drew to get the one on screen.</p>
 </section>
 
 <section>
   <h3>Inside the program</h3>
   <h2>How it works, step by step</h2>
   <p class="wide">Five stages. The names in <code>code font</code> are the actual functions, if you
-  open the page source to read along.</p>
+  want to open the page source and read along.</p>
 
   <ol class="steps">
     <li><b>Pick thirty random numbers</b>
-    Draw each coefficient from a range you control with the slider (default −1.2 to 1.2). Wider
-    ranges make orbits more likely to explode to infinity; narrower ones make gentler, more folded
-    shapes. — <code>findAttractor</code></li>
+    Each coefficient is drawn from a range you set with the slider (default −1.2 to 1.2). Wider ranges
+    make orbits more likely to blow up to infinity. Narrower ones give gentler, more folded shapes.
+    In the code: <code>findAttractor</code></li>
 
     <li><b>Check whether it is chaotic</b>
     Run one point for a while so it settles onto the attractor. Then make a twin a hair away
-    (0.000000001), step both forward, and measure how far apart they drift. Move the twin back to
-    its original distance and repeat. Averaging the growth gives λ. If λ is not clearly positive,
-    throw the coefficients away. — <code>lyapunov</code></li>
+    (0.000000001), step both forward, and measure how far apart they drift. Pull the twin back to its
+    original distance and repeat. The average growth is λ. If λ isn't clearly positive, the
+    coefficients get thrown away. In the code: <code>lyapunov</code></li>
 
     <li><b>Check whether it is worth looking at</b>
-    Chaotic is not the same as interesting. Plenty of attractors are hairline curves that fill almost
-    no space. So divide the region into a 48×48×48 grid of little boxes, run a short orbit, and count
-    how many boxes it visits. Too few, and it is a wire rather than a surface — discard it and go
-    back to stage one. — <code>occupancy</code></li>
+    Chaotic isn't the same as interesting. Plenty of chaotic attractors are hairline curves that fill
+    almost no space. So the program splits the region into a 48×48×48 grid of little boxes, runs a
+    short orbit, and counts how many boxes it visits. Too few means it's a wire, not a surface, and the
+    search goes back to stage one. In the code: <code>occupancy</code></li>
 
     <li><b>Trace a long orbit</b>
-    Once a good rule survives both tests, apply it two million times and keep every point. The first
+    A rule that passes both tests gets applied two million times, and every point is kept. The first
     thousand are dropped, because the orbit needs a moment to fall onto the attractor and those early
-    points are not really on it yet. — <code>orbit</code></li>
+    points aren't really on it yet. In the code: <code>orbit</code></li>
 
     <li><b>Turn two million points into a picture</b>
-    Drawing two million dots would smear into a blob, so instead the program <span class="key">counts
-    how many points land in each pixel</span>. Crowded pixels are drawn bright, sparse pixels dim —
-    that is what produces the fine filaments. Each pixel is then tinted by the average depth of the
-    points inside it, which is what makes a flat image look three-dimensional as you rotate it.
-    — <code>binPoints</code>, <code>compose</code></li>
+    Two million dots would smear into a blob, so instead the program <span class="key">counts how many
+    points land in each pixel</span>. Crowded pixels are drawn bright and sparse ones dim, and that is
+    where the fine filaments come from. Each pixel is also tinted by the average depth of the points
+    inside it. That tint is what makes a flat image look solid as you turn it.
+    In the code: <code>binPoints</code>, <code>compose</code></li>
   </ol>
 </section>
 
@@ -740,43 +740,44 @@ z′ = <b>c₀</b> + <b>c₁</b>x + <b>c₂</b>y + <b>c₃</b>z + <b>c₄</b>x²
   <h3>Over to you</h3>
   <h2>Things worth trying</h2>
   <ul class="try">
-    <li>Drag the plate slowly, or pinch to zoom in. The same set of points can look like a solid shell from one angle and a
-    thin ribbon from another — a good reminder that a 2D picture of a 3D object hides information.</li>
-    <li>Pull <span class="key">faint detail</span> down to 0.2. Structure that was invisible in the
-    dark regions appears. Nothing changed in the maths; you only changed how brightness is mapped.</li>
-    <li>Push the coefficient range past 1.6 and watch the search count climb. Nearly every rule now
-    sends points to infinity. Interesting behaviour lives in a narrow band.</li>
-    <li>Type a seed, note the shape, then use the same seed again. Identical every time — the
-    randomness is reproducible, which is how you share a find with someone else.</li>
+    <li>Drag the plate slowly, or pinch to zoom in. The same points can look like a solid shell from
+    one angle and a thin ribbon from another. A flat picture of a 3D object always hides something.</li>
+    <li>Pull <span class="key">faint detail</span> down to 0.2. Structure that was invisible in the dark
+    parts shows up. The maths didn't change, only the way brightness is mapped.</li>
+    <li>Push the coefficient range past 1.6 and watch the search count climb. Almost every rule now
+    sends points off to infinity, and the good ones get rare.</li>
+    <li>Type a seed, note the shape, then use the same seed again. You get the identical shape every
+    time, because the randomness is reproducible. That's how you share a find with someone.</li>
     <li>Compare two attractors with similar λ. Does a bigger λ make a shape look more tangled? Try to
-    decide what λ does and does not tell you about the picture.</li>
+    work out what λ tells you about the picture, and what it doesn't.</li>
   </ul>
 </section>
 
 <section>
   <h3>Terms</h3>
   <h2>Using these images</h2>
-  <p>The plates this page produces are released under <span class="key" id="licName">—</span>.
+  <p>The plates this page produces are released under <span class="key" id="licName">CC BY-NC 4.0</span>.
   In plain terms: take them, post them, print one for your wall, put them in a lecture, a class
-  handout, an essay or a zine. Crop them, alter them, build something else on top of them. Two
-  conditions. Say where they came from, and don't make money from them.</p>
+  handout, an essay or a zine. Crop them, alter them, build something else on top of them. There are
+  two conditions. Say where they came from, and don't make money from them.</p>
   <p>Selling prints, putting them on merchandise, using them in an advertisement, or including them
   in anything you charge for all count as making money, and none of that is covered here. Neither is
   posting them somewhere the credit gets stripped off.</p>
   <p>Credit looks like this. The plate number and seed matter as much as the name, because together
-  they let anyone reproduce the image for themselves:</p>
-  <div class="attrib"><code id="attribText">—</code></div>
+  they let anyone reproduce the image:</p>
+  <div class="attrib"><code id="attribText">…</code></div>
   <p><button class="copybtn" id="copyattr">Copy attribution</button></p>
   <p>Commercial use is usually fine and just needs a separate licence. Send a message to
-  <span id="handleName">—</span> on Instagram and say which plate you have in mind.</p>
-  <p>The code on this page is a separate matter and the image licence does not cover it. The method
-  itself — random search, the two filters, counting points per pixel — is ordinary mathematics and
+  <span id="handleName">@fractal_atlas_3d</span> on Instagram and say which plate you have in mind.</p>
+  <p>The code on this page is a separate matter, and the image licence doesn't cover it. The method
+  itself (random search, the two filters, counting points per pixel) is ordinary mathematics and
   belongs to nobody. Reimplement it freely.</p>
 </section>
+
 </div>
 </main>
 
-<p class="colophon" id="colophon">—</p>
+<p class="colophon" id="colophon">…</p>
 
 </div>
 
@@ -787,7 +788,7 @@ z′ = <b>c₀</b> + <b>c₁</b>x + <b>c₂</b>y + <b>c₃</b>z + <b>c₄</b>x²
       <button class="mini" id="shareclose" type="button">Close</button>
     </div>
     <div class="cardwrap" id="cardwrap"><div class="wait">Making the card…</div></div>
-    <div class="linkbox" id="sharelink">—</div>
+    <div class="linkbox" id="sharelink">…</div>
     <div class="dlg-btns">
       <button class="btn wide" id="sharenow" type="button" hidden>Share card + link</button>
       <button class="btn ghost" id="sharedl" type="button">Download card</button>
@@ -855,7 +856,7 @@ function lyapunov(A, start, nSteps = 1200, warmup = 300) {
 
 /* ============================================================
    3. Does it fill enough space to be worth looking at?
-   Chaotic is not the same as interesting — plenty of attractors
+   Chaotic is not the same as interesting; plenty of attractors
    are hairline curves. Count how many cells of a coarse 3D grid
    the orbit visits.
    ============================================================ */
@@ -1318,7 +1319,7 @@ function drawGallery() {
   $("keep").textContent = cur && cur.fav ? "★ Kept" : "☆ Keep";
   $("del").hidden = !cur;
   if (!finds.length) {
-    strip.innerHTML = '<p class="empty">Your finds collect here, and stay on this device.</p>';
+    strip.innerHTML = '<p class="empty">Your finds collect here. They stay on this device.</p>';
     return;
   }
   strip.innerHTML = finds.map(f =>
@@ -1732,7 +1733,7 @@ async function makeCard(f) {
   do { g.font = `500 ${fs}px ${MONO}`; fs--; } while (g.measureText(left).width > 560 && fs > 12);
   g.fillText(left, L, 1287);
   g.font = `400 17px ${SANS}`; g.fillStyle = SOFT;
-  g.fillText("Type the seed, set the range, get this exact shape.", L, 1316);
+  g.fillText("Enter this seed and range to get the exact same shape.", L, 1316);
 
   g.textAlign = "right";
   g.font = `500 19px ${MONO}`; g.fillStyle = INK;
